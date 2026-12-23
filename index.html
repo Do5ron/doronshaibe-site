@@ -1065,13 +1065,15 @@
     radial-gradient(120% 90% at 100% 0%,rgba(225,6,44,.20),transparent 55%),
     radial-gradient(90% 80% at 0% 100%,rgba(255,200,61,.10),transparent 50%);pointer-events:none;}
   .clutch-card>*{position:relative;z-index:1;}
-  .cb-top{display:flex;align-items:center;gap:12px;margin-bottom:16px;}
+  .cb-top{display:flex;align-items:center;gap:11px;margin-bottom:14px;direction:ltr;justify-content:flex-end;}
+  html[lang="en"] .cb-top{justify-content:flex-start;}
   .cb-reel{display:inline-flex;gap:3px;background:#070304;border:2px solid var(--cb-gold,#FFC83D);border-radius:7px;padding:6px 7px;}
   .cb-reel b{width:4px;height:18px;background:#E1062C;border-radius:1px;display:block;}
   .cb-word{font-family:var(--mono);font-weight:700;letter-spacing:.14em;color:#fff;font-size:1.05rem;}
   .cb-new{font-family:var(--mono);font-size:.62rem;font-weight:700;letter-spacing:.12em;color:#070304;
     background:#FFC83D;border-radius:999px;padding:.32em .7em;}
-  .cb-eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;color:#E1062C;margin-bottom:10px;}
+  .cb-tag{font-family:var(--mono);font-size:.72rem;font-weight:700;letter-spacing:.16em;color:#FFC83D;margin:0 0 14px;direction:ltr;}
+  html[lang="en"] .cb-tag{text-align:left;}
   .clutch-card h2{color:#fff;font-size:clamp(1.5rem,3.6vw,2.3rem);font-weight:700;line-height:1.14;letter-spacing:-.02em;margin:0 0 12px;}
   .clutch-card p{color:#C9BFB4;font-size:clamp(.98rem,1.4vw,1.08rem);line-height:1.6;margin:0;max-width:46ch;}
   .cb-cta{display:flex;justify-content:flex-end;}
@@ -1092,14 +1094,13 @@
         <div class="cb-top">
           <span class="cb-reel" aria-hidden="true"><b></b><b></b><b></b></span>
           <span class="cb-word">CLUTCH</span>
-          <span class="cb-new" data-i18n="clb_new">חדש</span>
         </div>
-        <div class="cb-eyebrow" data-i18n="clb_eye">// המוצר שלי</div>
-        <h2 data-i18n="clb_h">Clutch — רבי המכר שלכם, בתוך המודעות.</h2>
-        <p data-i18n="clb_p">המוצר שבניתי: בוחר אוטומטית את המוצרים שבאמת נמכרים ומציג אותם במודעות הקטלוג של מטא עם סיבה אמיתית לקנות — בלי עוד הנחה. שווה הצצה.</p>
+        <div class="cb-tag">CRO, BEFORE THE CLICK.</div>
+        <h2 data-i18n="clb_h">רבי המכר שלכם, בתוך מודעות הקטלוג של מטא.</h2>
+        <p data-i18n="clb_p">Clutch מזהה מה באמת נמכר בחנות ומציג אותו במודעות הקטלוג עם סיבה אמיתית לקנות עכשיו — רב מכר, מידות אחרונות, דירוג בקטגוריה. בלי עוד הנחה.</p>
       </div>
       <div class="cb-cta">
-        <a class="cb-btn" href="clutch.html"><span data-i18n="clb_btn">לגלות את Clutch</span> →</a>
+        <a class="cb-btn" href="clutch.html"><span data-i18n="clb_btn">לעמוד של Clutch</span> →</a>
       </div>
     </div>
   </div>
@@ -1243,9 +1244,9 @@
     about:`Former professional basketball player. I love working with people, take ownership, and feel at home in fast-moving environments. I bring a competitive but collaborative mindset — and draw energy from turning ideas into something real.`,
     clb_new:`NEW`,
     clb_eye:`// MY PRODUCT`,
-    clb_h:`Clutch — your bestsellers, right inside the ads.`,
-    clb_p:`The product I built: it auto-picks what's actually selling and shows it in your Meta catalog ads with a real reason to buy — no new discount. Worth a look.`,
-    clb_btn:`Explore Clutch`,
+    clb_h:`Your bestsellers, inside your Meta catalog ads.`,
+    clb_p:`Clutch spots what's actually selling in your store and surfaces it in your catalog ads with a real reason to buy now — bestseller, last sizes, category rank. No new discount.`,
+    clb_btn:`Go to Clutch`,
     footerName:`Doron (Dori) Shaibe — <span class="en">eCommerce Consulting</span>`
   };
   const HE = {};
