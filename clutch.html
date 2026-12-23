@@ -53,7 +53,9 @@
     background:var(--gold); padding:.3em .55em; border-radius:100px;}
 
   /* hero */
-  .hero{position:relative; padding:clamp(60px,10vw,96px) 0 36px; text-align:center;}
+  .brandline{display:flex;flex-direction:column;align-items:center;gap:14px;padding:30px 0 6px;}
+  .brandline .logo{font-size:30px;}
+  .hero{position:relative; padding:clamp(28px,6vw,56px) 0 36px; text-align:center;}
   .eyebrow{font-family:var(--mono); font-size:14px; letter-spacing:3px; color:var(--gold); margin-bottom:16px;}
   h1{margin:0 auto; max-width:900px; font-size:clamp(42px,7vw,92px);}
   .sub{margin:24px auto 0; max-width:620px; font-size:18px; line-height:1.6; color:var(--soft);}
@@ -129,20 +131,13 @@
 </head>
 <body>
   <div class="wrap">
-    <header class="bar">
+    <div class="brandline">
       <div class="logo"><span class="reel" aria-hidden="true"><b></b><b></b><b></b></span>CLUTCH</div>
-      <nav class="top">
-        <a href="#how" data-i18n="n_how">איך זה עובד</a>
-        <a href="#why" data-i18n="n_why">למה זה עובד</a>
-        <a href="#pricing" data-i18n="n_price">מחיר</a>
-        <a class="back" href="index.html"><span class="ar">←</span> <span data-i18n="back">דורי שייבה</span></a>
-      </nav>
-      <div class="lang">
+      <div class="lang" aria-label="language">
         <button data-lang="he" class="active">Hebrew</button>
         <button data-lang="en">English</button>
       </div>
-      <span class="btn-soon"><span data-i18n="install_s">התקנה ב-Shopify</span><span class="pill" data-i18n="soon">בקרוב</span></span>
-    </header>
+    </div>
 
     <!-- HERO -->
     <section class="hero">
@@ -158,7 +153,6 @@
       <h1 class="h-disp" data-i18n="h1">רבי המכר שלך. בתוך המודעות. בדיוק ברגע הנכון.</h1>
       <p class="sub" data-i18n="sub">Clutch בוחרת מהחנות שלך ב-Shopify את המוצרים שבאמת נמכרים, ומציגה אותם במודעות הקטלוג של מטא — עם סיבה אמיתית לקנות עכשיו. בלי הנחה חדשה.</p>
       <div class="hero-cta">
-        <span class="btn btn-gold"><span data-i18n="trial">14 יום חינם</span><span class="pill" data-i18n="soon2">בקרוב</span></span>
         <a class="btn btn-talk" href="https://wa.me/972506397837?text=%D7%94%D7%99%D7%99%20%D7%93%D7%95%D7%A8%D7%99%2C%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%95%D7%93%20%D7%A2%D7%9C%20Clutch" target="_blank" rel="noopener"><span data-i18n="talk">דברו איתי</span> →</a>
       </div>
     </section>
@@ -179,7 +173,7 @@
     <!-- WHY -->
     <section id="why">
       <div class="reels777" aria-hidden="true"><div class="box"><div class="s">7</div><div class="s">7</div><div class="s">7</div></div></div>
-      <h2 class="sec-h h-disp" data-i18n="why_h">בקזינו הבית תמיד מנצח. עכשיו הבית הוא אתם.</h2>
+      <h2 class="sec-h h-disp" data-i18n="why_h">האופטימיזציה שלכם נעצרת בקליק. אנחנו מתחילים לפניו.</h2>
       <div class="cols">
         <div class="col bad">
           <div class="lbl" data-i18n="bad_l">מודעת קטלוג רגילה</div>
@@ -194,7 +188,7 @@
 
     <!-- HOW -->
     <section id="how">
-      <h2 class="sec-h h-disp" data-i18n="how_h">ארבעה סיבובים לקטלוג מנצח</h2>
+      <h2 class="sec-h h-disp" data-i18n="how_h">ארבעה צעדים לקטלוג שמוכר</h2>
       <div class="steps">
         <div class="step"><div class="n">01</div><h3 data-i18n="s1h">התקנה ב-Shopify</h3><p data-i18n="s1p">Clutch קוראת את המוצרים, המלאי והמכירות שלכם. כלום על הלקוחות.</p></div>
         <div class="step"><div class="n">02</div><h3 data-i18n="s2h">בוחרים הודעות</h3><p data-i18n="s2p">רבי מכר, מידות אחרונות, דירוג בקטגוריה, מיטב המבצע. אתם קובעים את הכללים.</p></div>
@@ -206,7 +200,7 @@
     <!-- FINALE -->
     <section id="pricing" class="finale">
       <div class="box">
-        <h2 class="h-disp" data-i18n="fin_h">מוכנים לשחק?</h2>
+        <h2 class="h-disp" data-i18n="fin_h">מוכנים להפסיק לנחש?</h2>
         <p data-i18n="fin_p">14 יום חינם. אחר כך מ-$19 לחודש. עדיין בבנייה — ההורדה תיפתח בקרוב.</p>
         <a class="btn btn-talk" href="https://wa.me/972506397837?text=%D7%94%D7%99%D7%99%20%D7%93%D7%95%D7%A8%D7%99%2C%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%92%D7%99%D7%A9%D7%94%20%D7%9E%D7%95%D7%A7%D7%93%D7%9E%D7%AA%20%D7%9C-Clutch" target="_blank" rel="noopener"><span data-i18n="talk2">דברו איתי בינתיים</span> →</a>
       </div>
@@ -228,16 +222,16 @@
       trial:"Start free for 14 days", talk:"Talk to me",
       ad_txt:"Still thinking about it? Here's where it stands now.",
       ph:"Product photo", ph2:"Product photo", ph3:"Product photo",
-      why_h:"The house always wins. Now it's your house.",
+      why_h:"Your optimization stops at the click. We start before it.",
       bad_l:"A regular catalog ad",
       bad_list:"<li>\u2715 Meta gets the whole catalog and guesses</li><li>\u2715 The card shows a product and a price, nothing else</li><li>\u2715 The image was picked for the product page, not the feed</li><li>\u2715 The only lever left is another discount</li>",
       good_list:"<li>\u2713 Only products with real social proof go in</li><li>\u2713 Every card says why now: bestseller, last sizes, on sale</li><li>\u2713 The right image for each placement</li><li>\u2713 Updated from your live stock, every hour</li>",
-      how_h:"Four spins to a winning catalog",
+      how_h:"Four steps to a catalog that sells",
       s1h:"Install on Shopify", s1p:"CLUTCH reads your products, stock and sales. Nothing about your customers.",
       s2h:"Pick your messages", s2p:"Bestsellers, last sizes, category rankings, best of the sale. You set the rules.",
       s3h:"Paste one link in Meta", s3p:"One feed link in Commerce Manager. No product sets to build.",
       s4h:"Watch the scoreboard", s4p:"See what runs, what wins, and test it against your current ads.",
-      fin_h:"Ready to play?", fin_p:"14 days free. Then from $19 a month. Still in the works \u2014 download opens soon.",
+      fin_h:"Ready to stop guessing?", fin_p:"14 days free. Then from $19 a month. Still in the works \u2014 download opens soon.",
       talk2:"Talk to me meanwhile", backfoot:"\u2190 Back to doronshaibe.com"
     };
     var HE={};
