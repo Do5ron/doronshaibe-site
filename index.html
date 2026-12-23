@@ -1067,12 +1067,12 @@
   .clutch-card>*{position:relative;z-index:1;}
   .cb-top{display:flex;align-items:center;gap:11px;margin-bottom:14px;direction:ltr;justify-content:flex-end;}
   html[lang="en"] .cb-top{justify-content:flex-start;}
-  .cb-reel{display:inline-flex;gap:3px;background:#070304;border:2px solid var(--cb-gold,#FFC83D);border-radius:7px;padding:6px 7px;}
-  .cb-reel b{width:4px;height:18px;background:#E1062C;border-radius:1px;display:block;}
+  .cb-logo{display:inline-flex;align-items:center;}
+  .clutch-mark{height:40px;width:auto;display:block;filter:drop-shadow(0 0 6px rgba(255,200,61,.4));}
   .cb-word{font-family:var(--mono);font-weight:700;letter-spacing:.14em;color:#fff;font-size:1.05rem;}
   .cb-new{font-family:var(--mono);font-size:.62rem;font-weight:700;letter-spacing:.12em;color:#070304;
     background:#FFC83D;border-radius:999px;padding:.32em .7em;}
-  .cb-tag{font-family:var(--mono);font-size:.72rem;font-weight:700;letter-spacing:.16em;color:#FFC83D;margin:0 0 14px;direction:ltr;}
+  .cb-tag{font-family:var(--mono);font-size:.7rem;font-weight:700;letter-spacing:.12em;color:#FFC83D;margin:0 0 14px;direction:ltr;text-align:right;}
   html[lang="en"] .cb-tag{text-align:left;}
   .clutch-card h2{color:#fff;font-size:clamp(1.5rem,3.6vw,2.3rem);font-weight:700;line-height:1.14;letter-spacing:-.02em;margin:0 0 12px;}
   .clutch-card p{color:#C9BFB4;font-size:clamp(.98rem,1.4vw,1.08rem);line-height:1.6;margin:0;max-width:46ch;}
@@ -1092,7 +1092,7 @@
     <div class="clutch-card reveal">
       <div class="cb-text">
         <div class="cb-top">
-          <span class="cb-reel" aria-hidden="true"><b></b><b></b><b></b></span>
+          <span class="cb-logo"><svg class="clutch-mark" viewBox="0 0 140 70" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Clutch"><rect x="3" y="3" width="134" height="64" rx="15" fill="#070304" stroke="#FFC83D" stroke-width="4"/><rect x="13" y="13" width="35" height="44" rx="8" fill="#E1062C"/><rect x="52.5" y="13" width="35" height="44" rx="8" fill="#E1062C"/><rect x="92" y="13" width="35" height="44" rx="8" fill="#E1062C"/><g fill="#fff" font-family="Assistant,'Arial Narrow',Arial,sans-serif" font-weight="800" font-size="40" text-anchor="middle"><text x="30.5" y="49">C</text><text x="70" y="49">C</text><text x="109.5" y="49">C</text></g></svg></span>
           <span class="cb-word">CLUTCH</span>
         </div>
         <div class="cb-tag">CRO, BEFORE THE CLICK.</div>
