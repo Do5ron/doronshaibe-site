@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CLUTCH — CRO, before the click.</title>
+<meta name="description" content="CLUTCH picks the products that really sell from your Shopify store and shows them in your Meta catalog ads with a real reason to buy now. No new discount. A Shopify app by Dori Shaibe.">
+<meta name="theme-color" content="#070304">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23070304'/><rect x='22' y='28' width='56' height='44' rx='8' fill='none' stroke='%23FFC83D' stroke-width='5'/><rect x='34' y='40' width='8' height='20' rx='2' fill='%23E1062C'/><rect x='46' y='40' width='8' height='20' rx='2' fill='%23E1062C'/><rect x='58' y='40' width='8' height='20' rx='2' fill='%23E1062C'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@500;700&family=Assistant:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#070304; --bg2:#14040A; --red:#E1062C; --gold:#FFC83D; --soft:#F3C9CF; --white:#fff;
+    --panel:#110608; --line:#3A1218; --line-2:#5E1A22; --panel-line:#2E0E13;
+    --disp:'Anton',sans-serif; --body:'Inter',sans-serif; --mono:'JetBrains Mono',monospace; --he:'Assistant',sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--bg); color:var(--white); font-family:var(--body); line-height:1.6; -webkit-font-smoothing:antialiased; overflow-x:hidden;
+    background-image:
+      radial-gradient(ellipse 900px 520px at 50% 0%, rgba(225,6,44,.30), transparent 70%),
+      repeating-linear-gradient(115deg, rgba(255,255,255,.02) 0 2px, transparent 2px 48px),
+      linear-gradient(180deg, var(--bg) 0%, var(--bg2) 55%, var(--bg) 100%);
+    background-attachment:fixed;}
+  html[lang="he"] body{font-family:var(--he);}
+  a{color:var(--gold); text-decoration:none;} a:hover{color:#fff;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 clamp(18px,4vw,24px);}
+
+  .h-disp{font-family:var(--disp); font-weight:400; letter-spacing:1px; line-height:1.02;}
+  html[lang="he"] .h-disp{font-family:var(--he); font-weight:800; letter-spacing:-.01em; line-height:1.08;}
+
+  /* header */
+  header.bar{position:sticky; top:12px; z-index:60; display:flex; flex-wrap:wrap; align-items:center; gap:14px;
+    border:1px solid var(--line); background:rgba(11,6,7,.85); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+    border-radius:14px; padding:10px 10px 10px 18px; margin-top:16px;}
+  .logo{display:flex; align-items:center; gap:10px; font-family:var(--disp); font-size:26px; letter-spacing:1px; color:#fff;}
+  .logo .reel{display:flex; gap:3px; background:#000; border:2px solid var(--gold); border-radius:6px; padding:3px;}
+  .logo .reel b{width:11px; height:16px; background:var(--red); border-radius:2px;}
+  nav.top{display:flex; gap:22px; margin-inline-start:auto; font-size:15px; flex-wrap:wrap; font-family:var(--body);}
+  html[lang="he"] nav.top{font-family:var(--he);}
+  nav.top a{color:var(--soft);} nav.top a:hover{color:#fff;}
+  .back{color:var(--soft); font-family:var(--mono); font-size:.76rem; display:inline-flex; align-items:center; gap:6px;}
+  .back .ar{color:var(--red);}
+  .lang{direction:ltr; display:flex; gap:3px; background:rgba(255,255,255,.05); border:1px solid var(--line-2); border-radius:100px; padding:3px;}
+  .lang button{font-family:var(--mono); font-size:.68rem; font-weight:700; border:0; background:transparent; color:var(--soft); padding:.4em .75em; border-radius:100px; cursor:pointer; transition:all .2s;}
+  .lang button.active{background:#fff; color:#0B0607;}
+  .btn-soon{position:relative; display:inline-flex; align-items:center; gap:9px; padding:11px 18px; border-radius:10px;
+    background:var(--panel); border:1px solid var(--line-2); color:var(--soft); font-weight:700; font-size:14px; cursor:not-allowed; font-family:var(--body);}
+  html[lang="he"] .btn-soon{font-family:var(--he);}
+  .btn-soon .pill{font-family:var(--mono); font-size:.6rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:#0B0607;
+    background:var(--gold); padding:.3em .55em; border-radius:100px;}
+
+  /* hero */
+  .hero{position:relative; padding:clamp(60px,10vw,96px) 0 36px; text-align:center;}
+  .eyebrow{font-family:var(--mono); font-size:14px; letter-spacing:3px; color:var(--gold); margin-bottom:16px;}
+  h1{margin:0 auto; max-width:900px; font-size:clamp(42px,7vw,92px);}
+  .sub{margin:24px auto 0; max-width:620px; font-size:18px; line-height:1.6; color:var(--soft);}
+  html[lang="he"] .sub{font-size:19px;}
+  .hero-cta{display:flex; gap:12px; justify-content:center; margin-top:34px; flex-wrap:wrap;}
+  .btn{font-family:var(--body); font-weight:700; font-size:16px; padding:16px 28px; border-radius:12px; text-decoration:none; display:inline-flex; align-items:center; gap:.5em; transition:transform .2s, box-shadow .2s;}
+  html[lang="he"] .btn{font-family:var(--he);}
+  .btn-gold{background:var(--gold); color:#0B0607; cursor:not-allowed; position:relative;}
+  .btn-gold .pill{font-family:var(--mono); font-size:.62rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:#fff; background:var(--red); padding:.3em .55em; border-radius:100px;}
+  .btn-talk{background:var(--red); color:#fff; box-shadow:0 12px 34px -12px rgba(225,6,44,.7);}
+  .btn-talk:hover{transform:translateY(-2px); color:#fff;}
+  .btn-ghost{border:1px solid var(--line-2); color:#fff; font-weight:500;}
+  .btn-ghost:hover{color:#fff; border-color:var(--gold);}
+
+  /* floating casino motifs */
+  .flt{animation:bob 6s ease-in-out infinite;}
+  @keyframes bob{0%,100%{transform:translateY(-6px);}50%{transform:translateY(6px);}}
+  @media(prefers-reduced-motion:reduce){.flt{animation:none;}}
+  .motif{position:absolute; top:40px; display:flex; flex-direction:column; gap:10px;}
+  .motif.l{left:1%; align-items:flex-start;} .motif.r{right:1%; align-items:flex-end; animation-delay:-2s;}
+  .tag{font-family:var(--mono); font-size:12px; background:#1A0709; border:1px solid var(--line); padding:3px 8px; border-radius:6px; color:var(--gold); white-space:nowrap;}
+  .cards{position:relative; width:170px; height:150px;}
+  .pcard{position:absolute; width:92px; height:130px; background:#fff; border-radius:10px; box-shadow:0 10px 24px rgba(0,0,0,.5); font-family:var(--disp);}
+  .pcard .c{position:absolute; left:8px; top:6px; font-size:22px; line-height:1;} .pcard .big{position:absolute; inset:0; display:grid; place-items:center; font-size:52px;}
+  .pcard.a{left:0; transform:rotate(-12deg); color:#0B0607; z-index:1;} .pcard.b{left:62px; transform:rotate(10deg); color:var(--red); z-index:2;}
+  .chip{width:84px; height:84px; border-radius:50%; display:grid; place-items:center; box-shadow:0 8px 18px rgba(0,0,0,.5); box-sizing:border-box;}
+  .chip .in{width:46px; height:46px; border-radius:50%; display:grid; place-items:center; font-family:var(--disp); font-size:16px;}
+  @media(max-width:900px){.motif{display:none;}}
+
+  /* ad preview */
+  .adwrap{display:flex; justify-content:center; padding:24px 0 64px;}
+  .ad{width:min(720px,100%); background:#fff; color:#1c1e21; border-radius:16px; padding:18px 0 16px; box-shadow:0 0 0 1px var(--line), 0 30px 80px rgba(225,6,44,.25); font-family:var(--body);}
+  .ad .h{display:flex; align-items:center; gap:10px; padding:0 18px;}
+  .ad .av{width:36px; height:36px; border-radius:50%; background:#111; color:#fff; display:grid; place-items:center; font-size:11px; font-weight:700;}
+  .ad .nm{font-weight:700; font-size:14px;} .ad .sp{font-size:12px; color:#65676b;}
+  .ad .txt{margin:12px 18px; font-size:15px;}
+  .ad .row{display:flex; gap:10px; padding:0 18px; overflow-x:auto;}
+  .ad .pc{flex:none; width:210px; border:1px solid #e4e6eb; border-radius:8px; overflow:hidden;}
+  .ad .ph{width:100%; aspect-ratio:1/1; background:#f0f2f5; display:grid; place-items:center; font-size:12px; color:#65676b;}
+  .ad .meta{padding:8px 10px; font-size:13px;} .ad .meta .t{font-weight:700;}
+  .ad .red{color:var(--red); font-weight:700;} .ad .amber{color:#B8860B; font-weight:700;}
+
+  /* sections */
+  section{padding:40px 0 64px;}
+  .sec-h{margin:0 0 30px; text-align:center; font-size:clamp(32px,5vw,48px);}
+  .reels777{display:flex; justify-content:center; margin-bottom:26px;}
+  .reels777 .box{display:flex; gap:8px; padding:12px; background:#000; border:3px solid var(--gold); border-radius:16px; box-shadow:0 0 40px rgba(255,200,61,.35);}
+  .reels777 .s{width:60px; height:80px; background:#fff; border-radius:8px; display:grid; place-items:center; font-family:var(--disp); font-size:54px; color:var(--red); box-shadow:inset 0 10px 12px rgba(0,0,0,.25), inset 0 -10px 12px rgba(0,0,0,.25);}
+  .cols{display:flex; flex-wrap:wrap; gap:20px;}
+  .col{flex:1 1 420px; border-radius:18px; padding:28px;}
+  .col.bad{background:var(--panel); border:1px solid var(--panel-line);}
+  .col.good{background:linear-gradient(135deg,#3A0610,#8E0419); box-shadow:0 0 40px rgba(255,200,61,.15);}
+  .col .lbl{font-family:var(--mono); font-size:13px; letter-spacing:2px; margin-bottom:18px;}
+  .col.bad .lbl{color:var(--soft);} .col.good .lbl{color:var(--gold);}
+  .col ul{list-style:none; display:flex; flex-direction:column; gap:14px; font-size:16px;}
+  .col.bad ul{color:var(--soft);}
+  html[lang="he"] .col ul{font-size:16.5px;}
+  .steps{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:16px;}
+  .step{border-top:3px solid var(--red); padding-top:16px;}
+  .step .n{font-family:var(--mono); font-size:40px; font-weight:700; color:var(--gold);}
+  .step h3{margin:8px 0; font-size:20px;} .step p{color:var(--soft); line-height:1.6;}
+
+  .finale{text-align:center; padding:40px 0 90px;}
+  .finale .box{display:inline-flex; flex-direction:column; align-items:center; gap:18px; padding:clamp(32px,5vw,48px); border-radius:24px; border:2px solid var(--gold); background:radial-gradient(ellipse at top, rgba(225,6,44,.4), #0B0607 70%); max-width:640px;}
+  .finale h2{margin:0; font-size:clamp(38px,5vw,52px);}
+  .finale p{margin:0; color:var(--soft); font-size:17px;}
+
+  footer{border-top:1px solid var(--line); padding:26px 0 44px; display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap; font-family:var(--mono); font-size:.76rem; color:var(--soft);}
+  footer .en{direction:ltr;}
+
+  [data-i18n]{transition:opacity .2s ease;} body.fading [data-i18n]{opacity:0;}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="bar">
+      <div class="logo"><span class="reel" aria-hidden="true"><b></b><b></b><b></b></span>CLUTCH</div>
+      <nav class="top">
+        <a href="#how" data-i18n="n_how">איך זה עובד</a>
+        <a href="#why" data-i18n="n_why">למה זה עובד</a>
+        <a href="#pricing" data-i18n="n_price">מחיר</a>
+        <a class="back" href="index.html"><span class="ar">←</span> <span data-i18n="back">דורי שייבה</span></a>
+      </nav>
+      <div class="lang">
+        <button data-lang="he" class="active">Hebrew</button>
+        <button data-lang="en">English</button>
+      </div>
+      <span class="btn-soon"><span data-i18n="install_s">התקנה ב-Shopify</span><span class="pill" data-i18n="soon">בקרוב</span></span>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="motif l flt" aria-hidden="true">
+        <span class="tag">#1 in category</span>
+        <div class="cards"><div class="pcard a"><div class="c">A<br>♠</div><div class="big">♠</div></div><div class="pcard b"><div class="c">7<br>♥</div><div class="big">♥</div></div></div>
+      </div>
+      <div class="motif r flt" aria-hidden="true">
+        <span class="tag">Only 2 left in M</span>
+        <div class="cards"><div class="chip" style="left:10px;top:0;position:absolute;background:var(--red);border:7px dashed #fff;"><div class="in" style="border:2px solid #fff;color:#fff;">$</div></div><div class="chip" style="left:62px;top:44px;position:absolute;background:#0B0607;border:7px dashed var(--gold);"><div class="in" style="border:2px solid var(--gold);color:var(--gold);">$</div></div></div>
+      </div>
+      <p class="eyebrow">CRO, BEFORE THE CLICK.</p>
+      <h1 class="h-disp" data-i18n="h1">רבי המכר שלך. בתוך המודעות. בדיוק ברגע הנכון.</h1>
+      <p class="sub" data-i18n="sub">Clutch בוחרת מהחנות שלך ב-Shopify את המוצרים שבאמת נמכרים, ומציגה אותם במודעות הקטלוג של מטא — עם סיבה אמיתית לקנות עכשיו. בלי הנחה חדשה.</p>
+      <div class="hero-cta">
+        <span class="btn btn-gold"><span data-i18n="trial">14 יום חינם</span><span class="pill" data-i18n="soon2">בקרוב</span></span>
+        <a class="btn btn-talk" href="https://wa.me/972506397837?text=%D7%94%D7%99%D7%99%20%D7%93%D7%95%D7%A8%D7%99%2C%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%95%D7%93%20%D7%A2%D7%9C%20Clutch" target="_blank" rel="noopener"><span data-i18n="talk">דברו איתי</span> →</a>
+      </div>
+    </section>
+
+    <!-- AD PREVIEW -->
+    <div class="adwrap">
+      <div class="ad" aria-label="Ad preview">
+        <div class="h"><div class="av">ATA</div><div><div class="nm">ATA USA</div><div class="sp">Sponsored</div></div></div>
+        <p class="txt" data-i18n="ad_txt">Still thinking about it? Here's where it stands now.</p>
+        <div class="row">
+          <div class="pc"><div class="ph" data-i18n="ph">Product photo</div><div class="meta"><div class="t">Tzion Pants · Navy</div><div class="red">Only 1 left in L</div></div></div>
+          <div class="pc"><div class="ph" data-i18n="ph2">Product photo</div><div class="meta"><div class="t">Ria Vest · Navy</div><div class="amber">#1 in Women's Jackets this week</div></div></div>
+          <div class="pc"><div class="ph" data-i18n="ph3">Product photo</div><div class="meta"><div class="t">May T-Shirt · Stone</div><div class="red">Now on sale · 30% off</div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WHY -->
+    <section id="why">
+      <div class="reels777" aria-hidden="true"><div class="box"><div class="s">7</div><div class="s">7</div><div class="s">7</div></div></div>
+      <h2 class="sec-h h-disp" data-i18n="why_h">בקזינו הבית תמיד מנצח. עכשיו הבית הוא אתם.</h2>
+      <div class="cols">
+        <div class="col bad">
+          <div class="lbl" data-i18n="bad_l">מודעת קטלוג רגילה</div>
+          <ul data-i18n="bad_list"><li>✕ מטא מקבלת את כל הקטלוג ומנחשת</li><li>✕ הכרטיס מראה מוצר ומחיר, שום דבר מעבר</li><li>✕ התמונה נבחרה לעמוד המוצר, לא לפיד</li><li>✕ המנוף היחיד שנשאר הוא עוד הנחה</li></ul>
+        </div>
+        <div class="col good">
+          <div class="lbl">WITH CLUTCH</div>
+          <ul data-i18n="good_list"><li>✓ רק מוצרים עם סושיאל-פרוף אמיתי נכנסים</li><li>✓ כל כרטיס אומר למה עכשיו: רב מכר, מידות אחרונות, במבצע</li><li>✓ התמונה הנכונה לכל מיקום</li><li>✓ מתעדכן מהמלאי החי שלכם, כל שעה</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW -->
+    <section id="how">
+      <h2 class="sec-h h-disp" data-i18n="how_h">ארבעה סיבובים לקטלוג מנצח</h2>
+      <div class="steps">
+        <div class="step"><div class="n">01</div><h3 data-i18n="s1h">התקנה ב-Shopify</h3><p data-i18n="s1p">Clutch קוראת את המוצרים, המלאי והמכירות שלכם. כלום על הלקוחות.</p></div>
+        <div class="step"><div class="n">02</div><h3 data-i18n="s2h">בוחרים הודעות</h3><p data-i18n="s2p">רבי מכר, מידות אחרונות, דירוג בקטגוריה, מיטב המבצע. אתם קובעים את הכללים.</p></div>
+        <div class="step"><div class="n">03</div><h3 data-i18n="s3h">מדביקים לינק אחד במטא</h3><p data-i18n="s3p">לינק פיד אחד ב-Commerce Manager. בלי לבנות Product Sets.</p></div>
+        <div class="step"><div class="n">04</div><h3 data-i18n="s4h">צופים בלוח התוצאות</h3><p data-i18n="s4p">רואים מה רץ, מה מנצח, ובודקים מול המודעות הקיימות שלכם.</p></div>
+      </div>
+    </section>
+
+    <!-- FINALE -->
+    <section id="pricing" class="finale">
+      <div class="box">
+        <h2 class="h-disp" data-i18n="fin_h">מוכנים לשחק?</h2>
+        <p data-i18n="fin_p">14 יום חינם. אחר כך מ-$19 לחודש. עדיין בבנייה — ההורדה תיפתח בקרוב.</p>
+        <a class="btn btn-talk" href="https://wa.me/972506397837?text=%D7%94%D7%99%D7%99%20%D7%93%D7%95%D7%A8%D7%99%2C%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%92%D7%99%D7%A9%D7%94%20%D7%9E%D7%95%D7%A7%D7%93%D7%9E%D7%AA%20%D7%9C-Clutch" target="_blank" rel="noopener"><span data-i18n="talk2">דברו איתי בינתיים</span> →</a>
+      </div>
+    </section>
+
+    <footer>
+      <a href="index.html"><span data-i18n="backfoot">← חזרה ל-doronshaibe.com</span></a>
+      <span class="en"><a href="mailto:do5ron@gmail.com">do5ron@gmail.com</a> · © 2026 CLUTCH</span>
+    </footer>
+  </div>
+
+<script>
+  (function(){
+    var EN={
+      n_how:"How it works", n_why:"Why it works", n_price:"Pricing", back:"Dori Shaibe",
+      install_s:"Install on Shopify", soon:"Soon", soon2:"Soon",
+      h1:"Your best sellers. In your ads. Right when it counts.",
+      sub:"CLUTCH picks the products that really sell from your Shopify store and shows them in your Meta catalog ads \u2014 with a real reason to buy now. No new discount.",
+      trial:"Start free for 14 days", talk:"Talk to me",
+      ad_txt:"Still thinking about it? Here's where it stands now.",
+      ph:"Product photo", ph2:"Product photo", ph3:"Product photo",
+      why_h:"The house always wins. Now it's your house.",
+      bad_l:"A regular catalog ad",
+      bad_list:"<li>\u2715 Meta gets the whole catalog and guesses</li><li>\u2715 The card shows a product and a price, nothing else</li><li>\u2715 The image was picked for the product page, not the feed</li><li>\u2715 The only lever left is another discount</li>",
+      good_list:"<li>\u2713 Only products with real social proof go in</li><li>\u2713 Every card says why now: bestseller, last sizes, on sale</li><li>\u2713 The right image for each placement</li><li>\u2713 Updated from your live stock, every hour</li>",
+      how_h:"Four spins to a winning catalog",
+      s1h:"Install on Shopify", s1p:"CLUTCH reads your products, stock and sales. Nothing about your customers.",
+      s2h:"Pick your messages", s2p:"Bestsellers, last sizes, category rankings, best of the sale. You set the rules.",
+      s3h:"Paste one link in Meta", s3p:"One feed link in Commerce Manager. No product sets to build.",
+      s4h:"Watch the scoreboard", s4p:"See what runs, what wins, and test it against your current ads.",
+      fin_h:"Ready to play?", fin_p:"14 days free. Then from $19 a month. Still in the works \u2014 download opens soon.",
+      talk2:"Talk to me meanwhile", backfoot:"\u2190 Back to doronshaibe.com"
+    };
+    var HE={};
+    document.querySelectorAll('[data-i18n]').forEach(function(el){HE[el.dataset.i18n]=el.innerHTML;});
+    function apply(lang){
+      var d=lang==='en'?EN:HE;
+      document.querySelectorAll('[data-i18n]').forEach(function(el){var v=d[el.dataset.i18n]; if(v!==undefined) el.innerHTML=v;});
+      document.documentElement.lang=lang==='en'?'en':'he';
+      document.documentElement.dir=lang==='en'?'ltr':'rtl';
+      document.querySelectorAll('.lang button').forEach(function(b){b.classList.toggle('active',b.dataset.lang===lang);});
+    }
+    var cur='he';
+    document.querySelectorAll('.lang button').forEach(function(b){
+      b.addEventListener('click',function(){var l=b.dataset.lang; if(l===cur)return; cur=l;
+        document.body.classList.add('fading'); setTimeout(function(){apply(l); document.body.classList.remove('fading');},200);});
+    });
+  })();
+</script>
+</body>
+</html>
