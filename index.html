@@ -611,6 +611,8 @@
   .hero-foot{margin-top:clamp(40px,8vh,90px);display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;font-family:var(--mono);font-size:.74rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);direction:ltr;}
   .hero h1 em{font-style:normal;color:var(--accent);}
   .hero-name{font-size:clamp(1rem,2.2vw,1.25rem);font-weight:600;color:var(--soft);margin-bottom:clamp(18px,3vh,30px);}
+  .hero-name{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;}
+  .hero-name .fs{font-family:var(--mono);font-weight:600;font-size:.86em;color:var(--accent);letter-spacing:-.01em;}
   .hero-pos{font-size:clamp(1.5rem,4.4vw,2.7rem);font-weight:600;letter-spacing:-.02em;line-height:1.15;}
   .hero .hero-sub{margin-top:clamp(14px,2.4vh,22px);}
   .hero-act{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:clamp(26px,4.5vh,42px);}
@@ -802,7 +804,7 @@
 
   <!-- HERO -->
   <header class="hero" id="top">
-    <p class="hero-name reveal" style="--i:0" data-i18n="name">דורון (דורי) שייבה</p>
+    <p class="hero-name reveal" style="--i:0"><span data-i18n="name">דורון (דורי) שייבה</span><span class="fs" dir="ltr">Full-Stack Commerce</span></p>
     <h1 class="reveal" style="--i:1" data-i18n="heroH">חושבים שהאתר שלכם יכול לעשות <em>יותר?</em></h1>
     <p class="hero-pos reveal" style="--i:2" data-i18n="heroPos">כנראה שאתם צודקים.</p>
     <p class="hero-sub reveal" style="--i:3" data-i18n="heroSub">יש לכם קמפיינר, יש מי שעושה סושיאל, ויש חנות.<br><b>אני מחברת ביניהם.</b></p>
@@ -827,6 +829,7 @@
             <div class="stat"><span class="big red">+52%</span><span class="desc" data-i18n="s1">צמיחה במכירות האתר</span></div>
             <div class="stat"><span class="big">+32%</span><span class="desc" data-i18n="s6">יותר הזמנות</span></div>
             <div class="stat"><span class="big">+16%</span><span class="desc" data-i18n="s2">עלייה בסל הקנייה הממוצע (<span style="direction:ltr">AOV</span>)</span></div>
+            <div class="stat"><span class="big">+30%</span><span class="desc" data-i18n="s7">יותר לקוחות</span></div>
           </div>
           <div class="zero-note" data-i18n="c1note">12 החודשים האחרונים מול השנה שלפני</div>
         </div>
@@ -838,6 +841,7 @@
             <div class="stat"><span class="big red">+18%</span><span class="desc" data-i18n="s3">צמיחה במכירות האתר</span></div>
             <div class="stat"><span class="big">+16%</span><span class="desc" data-i18n="s5">שיפור ביחס ההמרה</span></div>
             <div class="stat"><span class="big">+10%</span><span class="desc" data-i18n="s4">עלייה בסל הקנייה הממוצע (<span style="direction:ltr">AOV</span>)</span></div>
+            <div class="stat"><span class="big">+10%</span><span class="desc" data-i18n="s8">יותר הזמנות</span></div>
           </div>
           <div class="zero-note" data-i18n="c2note">12 החודשים האחרונים מול השנה שלפני</div>
         </div>
@@ -1093,6 +1097,8 @@
 
   // ===== language switch (HE / EN) =====
   const EN = {
+    s7:`More customers`,
+    s8:`More orders`,
     svc9p:`I build tools that save manual work: daily reports, ongoing store checks and product uploads.`,
     svc9h:`Automation &amp; AI`,
     svc8p:`I adapt the store to the American market: translation, pricing, product sync between the sites, targets and budget.`,
