@@ -617,6 +617,8 @@
   .hero .hero-sub{margin-top:clamp(14px,2.4vh,22px);}
   .hero-act{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:clamp(26px,4.5vh,42px);}
   .hero-act .cr-btn{font-family:inherit;font-size:1.02rem;}
+  .cta-p{margin:18px 0 26px;font-size:clamp(1.05rem,2vw,1.25rem);line-height:1.5;color:var(--soft);max-width:34ch;}
+  .cta-b{display:inline-block;font-family:inherit;font-size:1.02rem;}
   .hero-link{color:var(--text);font-weight:600;text-underline-offset:5px;}
   .hero h1{font-size:clamp(2.7rem,8.4vw,6.6rem);line-height:1.06;max-width:13ch;}
   .stat .big{width:auto!important;min-width:max-content!important;flex:none;direction:ltr;}
@@ -1043,7 +1045,9 @@
 <section class="cta" id="contact">
   <div class="wrap">
     <div class="cta-inner">
-      <h2 class="reveal" data-i18n="ctaH2">הצעד הראשון הוא שיחה קצרה.<br><em>בואו נדבר :)</em></h2>
+      <div class="cta-l"><h2 class="reveal" data-i18n="ctaH2">מה תקוע אצלכם?<br><em>בואו נדבר :)</em></h2>
+      <p class="cta-p reveal" data-i18n="ctaP">ספרו לי בכמה מילים על המותג, ואגיד לכם מאיפה הייתי מתחילה.</p>
+      <a class="cr-btn cta-b reveal" href="https://wa.me/972506397837" target="_blank" rel="noopener" data-i18n="ctaB">כתבו לי בוואטסאפ ←</a></div>
       <div class="contacts reveal">
         <div class="contact-row">
           <span class="ck">Phone · WhatsApp</span>
@@ -1097,6 +1101,8 @@
 
   // ===== language switch (HE / EN) =====
   const EN = {
+    ctaP:`Tell me a little about your brand, and I'll tell you where I'd start.`,
+    ctaB:`Message me on WhatsApp →`,
     s7:`More customers`,
     s8:`More orders`,
     svc9p:`I build tools that save manual work: daily reports, ongoing store checks and product uploads.`,
@@ -1195,7 +1201,7 @@
     stmtLead:`I've worked with fast-growing companies, established brands <span class="acc">and early-stage startups.</span>`,
     stmtSub:`<p>In every one of them I learned that the gap between a good site and a great one usually lives in the small details.</p><p>That's where I love to work.</p>`,
     t_tools:`Tools & stack`,
-    ctaH2:`It starts with a short call.<br><em>Let's talk :)</em>`,
+    ctaH2:`What's stuck?<br><em>Let's talk :)</em>`,
     about:`Former professional basketball player. I love working with people, take ownership, and feel at home in fast-moving environments. I bring a competitive but collaborative mindset — and draw energy from turning ideas into something real.`,
     clb_new:`NEW`,
     clb_eye:`// MY PRODUCT`,
