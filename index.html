@@ -1018,7 +1018,14 @@
   .cb-top{display:flex;align-items:center;gap:11px;margin-bottom:14px;direction:ltr;justify-content:flex-end;}
   html[lang="en"] .cb-top{justify-content:flex-start;}
   .cb-logo{display:inline-flex;align-items:center;}
-  .clutch-mark{height:40px;width:auto;display:block;filter:drop-shadow(0 0 6px rgba(255,200,61,.4));}
+  .cmark{display:inline-flex;gap:5px;background:#070304;border:3px solid #FFC83D;border-radius:12px;padding:5px 6px;filter:drop-shadow(0 0 7px rgba(255,200,61,.45));}
+  .rtile{width:25px;height:34px;background:#E1062C;border-radius:6px;overflow:hidden;}
+  .rstrip{display:flex;flex-direction:column;animation:reelspin 2.4s linear infinite;will-change:transform;}
+  .rstrip span{height:34px;display:flex;align-items:center;justify-content:center;font-family:'Assistant',Arial,sans-serif;font-weight:800;font-size:23px;color:#fff;line-height:1;}
+  .rtile:nth-child(2) .rstrip{animation-duration:2.9s;}
+  .rtile:nth-child(3) .rstrip{animation-duration:3.3s;}
+  @keyframes reelspin{from{transform:translateY(0);}to{transform:translateY(-50%);}}
+  @media (prefers-reduced-motion:reduce){.rstrip{animation:none;transform:translateY(0);}}
   .cb-word{font-family:var(--mono);font-weight:700;letter-spacing:.14em;color:#fff;font-size:1.05rem;}
   .cb-new{font-family:var(--mono);font-size:.62rem;font-weight:700;letter-spacing:.12em;color:#070304;
     background:#FFC83D;border-radius:999px;padding:.32em .7em;}
@@ -1042,7 +1049,7 @@
     <div class="clutch-card reveal">
       <div class="cb-text">
         <div class="cb-top">
-          <span class="cb-logo"><svg class="clutch-mark" viewBox="0 0 140 70" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Clutch"><rect x="3" y="3" width="134" height="64" rx="15" fill="#070304" stroke="#FFC83D" stroke-width="4"/><rect x="13" y="13" width="35" height="44" rx="8" fill="#E1062C"/><rect x="52.5" y="13" width="35" height="44" rx="8" fill="#E1062C"/><rect x="92" y="13" width="35" height="44" rx="8" fill="#E1062C"/><g fill="#fff" font-family="Assistant,'Arial Narrow',Arial,sans-serif" font-weight="800" font-size="40" text-anchor="middle"><text x="30.5" y="49">C</text><text x="70" y="49">C</text><text x="109.5" y="49">C</text></g></svg></span>
+          <span class="cb-logo"><span class="cmark"><span class="rtile"><span class="rstrip"><span>C</span><span>7</span><span>C</span><span>$</span><span>C</span><span>★</span><span>C</span><span>7</span><span>C</span><span>$</span><span>C</span><span>★</span></span></span><span class="rtile"><span class="rstrip"><span>C</span><span>♥</span><span>C</span><span>7</span><span>C</span><span>$</span><span>C</span><span>♥</span><span>C</span><span>7</span><span>C</span><span>$</span></span></span><span class="rtile"><span class="rstrip"><span>C</span><span>★</span><span>C</span><span>♠</span><span>C</span><span>7</span><span>C</span><span>★</span><span>C</span><span>♠</span><span>C</span><span>7</span></span></span></span></span>
           <span class="cb-word">CLUTCH</span>
         </div>
         <div class="cb-tag">CRO, BEFORE THE CLICK.</div>
