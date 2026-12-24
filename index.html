@@ -620,6 +620,15 @@
   .stat .big{width:auto!important;min-width:max-content!important;flex:none;direction:ltr;}
   .stats .stat:first-child .big{font-size:clamp(3.4rem,7vw,5.4rem);line-height:1;}
   .stats .stat:first-child{padding-block:clamp(18px,3vh,28px);}
+  .mchart{margin-top:clamp(40px,6vh,64px);padding-top:clamp(28px,4vh,40px);border-top:1px solid rgba(244,241,236,.14);}
+  .mc-h{display:flex;justify-content:space-between;align-items:flex-end;gap:14px 32px;flex-wrap:wrap;margin-bottom:28px;}
+  .mc-h h3{font-size:clamp(1.05rem,2vw,1.35rem);font-weight:600;color:#fff;letter-spacing:-.02em;line-height:1.3;max-width:28ch;}
+  .mc-l{display:flex;gap:18px;font-size:.85rem;color:rgba(244,241,236,.7);}.mc-l b{font-weight:400;}
+  .mc-l span{display:inline-flex;align-items:center;gap:7px;}.mc-l i{width:10px;height:10px;border-radius:3px;background:rgba(244,241,236,.32);}.mc-l i.n{background:var(--accent);}
+  .mc-g{direction:ltr;display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(4px,1.2vw,14px);}
+  .mc-b{height:clamp(130px,22vh,190px);display:flex;align-items:flex-end;gap:2px;}
+  .mc-b i{flex:1;border-radius:3px 3px 0 0;background:rgba(244,241,236,.32);}.mc-b i.n{background:var(--accent);}
+  .mc-m span{display:block;text-align:center;margin-top:9px;font-family:var(--mono);font-size:clamp(.56rem,1.1vw,.74rem);color:rgba(244,241,236,.6);}
   .flow{list-style:none;counter-reset:f;display:grid;grid-template-columns:repeat(4,1fr);margin:0;padding:0;}
   .flow li{counter-increment:f;position:relative;padding:30px 0 0;padding-inline-end:clamp(16px,2.4vw,32px);border-top:1px solid var(--line-2);}
   .flow li::before{content:"";position:absolute;top:-6px;inset-inline-start:0;width:11px;height:11px;border-radius:50%;background:var(--accent);}
@@ -824,14 +833,19 @@
 
         <div class="case reveal">
           <div class="label" data-i18n="c2label">מותג אופנה · ישראל</div>
-          <p class="ctx" data-i18n="c2ctx">מותג יציב שהתקשה להרוויח. הפסקנו בהדרגה לשווק עם קודי קופון — בלי לפגוע במכירות, ועם זינוק ברווח הגולמי.</p>
+          <p class="ctx" data-i18n="c2ctx">פחות כניסות לאתר, יותר מכירות. עבדנו על הקולקציות, עמודי המוצר והמבצעים, ויותר מבקרים הפכו לקונים.</p>
           <div class="stats">
-            <div class="stat"><span class="big red">+22%</span><span class="desc" data-i18n="s3">שיפור ברווח הגולמי (<span style="direction:ltr">Gross Profit</span>)</span></div>
-            <div class="stat"><span class="big">+6%</span><span class="desc" data-i18n="s4">עלייה בסל הקנייה הממוצע (<span style="direction:ltr">AOV</span>)</span></div>
+            <div class="stat"><span class="big red">+18%</span><span class="desc" data-i18n="s3">צמיחה במכירות האתר</span></div>
+            <div class="stat"><span class="big">+16%</span><span class="desc" data-i18n="s5">שיפור ביחס ההמרה</span></div>
+            <div class="stat"><span class="big">+10%</span><span class="desc" data-i18n="s4">עלייה בסל הקנייה הממוצע (<span style="direction:ltr">AOV</span>)</span></div>
           </div>
-          <div class="zero-note" data-i18n="zeroNote">בלי להגדיל את תקציב השיווק</div>
+          <div class="zero-note" data-i18n="c2note">12 החודשים האחרונים מול השנה שלפני</div>
         </div>
 
+      </div>
+      <div class="mchart reveal">
+        <div class="mc-h"><h3 data-i18n="mcH">מותג התכשיטים: כל חודש גבוה מהחודש המקביל בשנה שלפני</h3><div class="mc-l"><span><i class="n"></i><b data-i18n="mcN">השנה האחרונה</b></span><span><i></i><b data-i18n="mcP">השנה שלפני</b></span></div></div>
+        <div class="mc-g" role="img" aria-label="Monthly online sales, last 12 months vs. the year before. Every month is higher."><div class="mc-m"><div class="mc-b"><i style="height:26.9%"></i><i class="n" style="height:36.5%"></i></div><span>Jan</span></div><div class="mc-m"><div class="mc-b"><i style="height:37.5%"></i><i class="n" style="height:51.5%"></i></div><span>Feb</span></div><div class="mc-m"><div class="mc-b"><i style="height:39.4%"></i><i class="n" style="height:67.5%"></i></div><span>Mar</span></div><div class="mc-m"><div class="mc-b"><i style="height:37.6%"></i><i class="n" style="height:48.8%"></i></div><span>Apr</span></div><div class="mc-m"><div class="mc-b"><i style="height:31.9%"></i><i class="n" style="height:64.9%"></i></div><span>May</span></div><div class="mc-m"><div class="mc-b"><i style="height:46.1%"></i><i class="n" style="height:48.6%"></i></div><span>Jun</span></div><div class="mc-m"><div class="mc-b"><i style="height:39.2%"></i><i class="n" style="height:80.7%"></i></div><span>Jul</span></div><div class="mc-m"><div class="mc-b"><i style="height:42.5%"></i><i class="n" style="height:66.7%"></i></div><span>Aug</span></div><div class="mc-m"><div class="mc-b"><i style="height:60.8%"></i><i class="n" style="height:82.9%"></i></div><span>Sep</span></div><div class="mc-m"><div class="mc-b"><i style="height:30.6%"></i><i class="n" style="height:62.3%"></i></div><span>Oct</span></div><div class="mc-m"><div class="mc-b"><i style="height:74.5%"></i><i class="n" style="height:100.0%"></i></div><span>Nov</span></div><div class="mc-m"><div class="mc-b"><i style="height:36.2%"></i><i class="n" style="height:52.1%"></i></div><span>Dec</span></div></div>
       </div>
     </div>
   </section>
@@ -1077,6 +1091,10 @@
 
   // ===== language switch (HE / EN) =====
   const EN = {
+    mcP:`Year before`,
+    mcN:`Last 12 months`,
+    mcH:`The jewelry brand: every month higher than the same month a year earlier`,
+    c2note:`Last 12 months vs. the year before`,
     svc6p:`I take assets you already have, like UGC videos, lookbooks and product shots, and edit and adapt them for ads in every format.`,
     svc6h:`Ad creative`,
     st4p:`What worked, what didn't, and what's worth doing next.`,
@@ -1130,14 +1148,14 @@
     c1label:`Jewelry brand · Israel`,
     c1ctx:`Ongoing work with a brand that has a strong identity. We grew both sales and average order value — through steady work on experience, pricing and merchandising.`,
     c2label:`Fashion brand · Israel`,
-    c2ctx:`A stable brand that struggled to turn a profit. We gradually phased out coupon-code marketing — without hurting sales, and with a jump in gross profit.`,
+    c2ctx:`Fewer visits, more sales. We worked on collections, product pages and promotions, and more visitors became buyers.`,
     s1:`Online store sales growth`,
     s6:`More orders`,
     c1note:`Last 12 months vs. the year before`,
     s2:`Average order value (AOV)`,
-    s3:`Gross profit improvement`,
+    s3:`Online store sales growth`,
     s4:`Average order value (AOV)`,
-    s5:`Sales YoY — steady, no coupons`,
+    s5:`Conversion rate improvement`,
     zeroNote:`Without increasing the marketing budget`,
     t_cr:`Ad creative — getting more out of what you already have`,
     crLead:`No need to start from scratch. I take the assets you already have — UGC videos, lookbooks, product shots and marketing content — and edit, adapt and rework them into creative built for ads. <span class="hl">That way you get more out of the content you already have.</span>`,
