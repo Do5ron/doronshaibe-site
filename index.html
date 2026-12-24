@@ -634,6 +634,13 @@
   .mc-b{height:clamp(130px,22vh,190px);display:flex;align-items:flex-end;gap:2px;}
   .mc-b i{flex:1;border-radius:3px 3px 0 0;background:rgba(244,241,236,.32);}.mc-b i.n{background:var(--accent);}
   .mc-m span{display:block;text-align:center;margin-top:9px;font-family:var(--mono);font-size:clamp(.56rem,1.1vw,.74rem);color:rgba(244,241,236,.6);}
+  .abt{margin-top:clamp(40px,6vh,64px);padding-top:clamp(28px,4vh,40px);border-top:1px solid rgba(244,241,236,.14);}
+  .abt-h h3{font-size:clamp(1.05rem,2vw,1.35rem);font-weight:600;color:#fff;letter-spacing:-.02em;}
+  .abt-h p{margin-top:6px;font-size:.95rem;color:rgba(244,241,236,.6);}
+  .abt-g{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,5vw,64px);margin-top:24px;}
+  .abt-c .big{display:block;direction:ltr;width:max-content;font-family:var(--mono);font-weight:700;font-size:clamp(2.6rem,6vw,4rem);letter-spacing:-.04em;line-height:1;color:var(--accent);}
+  .abt-c p{margin-top:12px;font-size:1rem;line-height:1.45;color:rgba(244,241,236,.78);max-width:28ch;}
+  @media(max-width:640px){.abt-g{grid-template-columns:1fr;gap:28px;}}
   .flow{list-style:none;counter-reset:f;display:grid;grid-template-columns:repeat(4,1fr);margin:0;padding:0;}
   .flow li{counter-increment:f;position:relative;padding:30px 0 0;padding-inline-end:clamp(16px,2.4vw,32px);border-top:1px solid var(--line-2);}
   .flow li::before{content:"";position:absolute;top:-6px;inset-inline-start:0;width:11px;height:11px;border-radius:50%;background:var(--accent);}
@@ -853,6 +860,13 @@
       <div class="mchart reveal">
         <div class="mc-h"><h3 data-i18n="mcH">מותג התכשיטים: כל חודש גבוה מהחודש המקביל בשנה שלפני</h3><div class="mc-l"><span><i class="n"></i><b data-i18n="mcN">השנה האחרונה</b></span><span><i></i><b data-i18n="mcP">השנה שלפני</b></span></div></div>
         <div class="mc-g" role="img" aria-label="Monthly online sales, last 12 months vs. the year before. Every month is higher."><div class="mc-m"><div class="mc-b"><i style="height:26.9%"></i><i class="n" style="height:36.5%"></i></div><span>Jan</span></div><div class="mc-m"><div class="mc-b"><i style="height:37.5%"></i><i class="n" style="height:51.5%"></i></div><span>Feb</span></div><div class="mc-m"><div class="mc-b"><i style="height:39.4%"></i><i class="n" style="height:67.5%"></i></div><span>Mar</span></div><div class="mc-m"><div class="mc-b"><i style="height:37.6%"></i><i class="n" style="height:48.8%"></i></div><span>Apr</span></div><div class="mc-m"><div class="mc-b"><i style="height:31.9%"></i><i class="n" style="height:64.9%"></i></div><span>May</span></div><div class="mc-m"><div class="mc-b"><i style="height:46.1%"></i><i class="n" style="height:48.6%"></i></div><span>Jun</span></div><div class="mc-m"><div class="mc-b"><i style="height:39.2%"></i><i class="n" style="height:80.7%"></i></div><span>Jul</span></div><div class="mc-m"><div class="mc-b"><i style="height:42.5%"></i><i class="n" style="height:66.7%"></i></div><span>Aug</span></div><div class="mc-m"><div class="mc-b"><i style="height:60.8%"></i><i class="n" style="height:82.9%"></i></div><span>Sep</span></div><div class="mc-m"><div class="mc-b"><i style="height:30.6%"></i><i class="n" style="height:62.3%"></i></div><span>Oct</span></div><div class="mc-m"><div class="mc-b"><i style="height:74.5%"></i><i class="n" style="height:100.0%"></i></div><span>Nov</span></div><div class="mc-m"><div class="mc-b"><i style="height:36.2%"></i><i class="n" style="height:52.1%"></i></div><span>Dec</span></div></div>
+      </div>
+      <div class="abt reveal">
+        <div class="abt-h"><h3 data-i18n="abH">ניסויי A/B שניצחו</h3><p data-i18n="abS">מותג אופנה נוסף. המדד: ערך לביקור באתר.</p></div>
+        <div class="abt-g">
+          <div class="abt-c"><span class="big">+36%</span><p data-i18n="ab1">הטבות מוצגות בעמוד המוצר, בפריטים מעל ₪300</p></div>
+          <div class="abt-c"><span class="big">+19%</span><p data-i18n="ab2">הקולקציה נפתחת כבר בעמוד הבית</p></div>
+        </div>
       </div>
     </div>
   </section>
@@ -1102,6 +1116,10 @@
 
   // ===== language switch (HE / EN) =====
   const EN = {
+    abH:`Winning A/B tests`,
+    abS:`Another fashion brand. Measured by value per session.`,
+    ab1:`Showing benefits on the product page, on items over ₪300`,
+    ab2:`Opening the collection right on the homepage`,
     ctaP:`Tell me a little about your brand, and I'll tell you where I'd start.`,
     ctaB:`Message me on WhatsApp →`,
     s7:`More customers`,
