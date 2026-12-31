@@ -1004,6 +1004,38 @@
   </section>
 
 
+  <!-- CRITERIA -->
+  <style>
+    #crit .crit-sub{color:var(--soft);max-width:54ch;margin:-6px 0 26px;font-size:1.05rem;line-height:1.5;}
+    #crit .crit-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:stretch;max-width:780px;}
+    #crit .crit-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:30px 26px;}
+    #crit .cnum{font-family:var(--mono);font-weight:700;font-size:clamp(1.9rem,5vw,2.7rem);color:var(--accent);line-height:1;letter-spacing:-.02em;direction:ltr;text-align:right;}
+    html[lang="en"] #crit .cnum{text-align:left;}
+    #crit .clbl{margin-top:12px;color:var(--text);font-size:1.05rem;font-weight:600;line-height:1.35;}
+    #crit .crit-or{align-self:center;display:inline-flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:700;font-size:.8rem;letter-spacing:.06em;color:#fff;background:var(--accent);border-radius:999px;padding:0 18px;height:46px;white-space:nowrap;}
+    #crit .crit-note{margin-top:18px;color:var(--soft);font-size:.95rem;}
+    @media(max-width:680px){#crit .crit-grid{grid-template-columns:1fr;}#crit .crit-or{height:42px;margin:0 auto;}}
+  </style>
+  <section id="crit">
+    <div class="sec-head reveal">
+      <span class="sec-num" id="criteria">07</span>
+      <h2 class="sec-title" data-i18n="t_crit">למי אני מתאימה</h2>
+    </div>
+    <p class="crit-sub reveal" data-i18n="crit_sub">אני עובדת עם מותגים שכבר רצים בווליום אמיתי — שם אופטימיזציה מחזירה את עצמה מהר.</p>
+    <div class="crit-grid reveal">
+      <div class="crit-card">
+        <div class="cnum">₪200,000</div>
+        <div class="clbl" data-i18n="crit_c1">מכירות בחודש ומעלה</div>
+      </div>
+      <div class="crit-or" data-i18n="crit_or">ו/או</div>
+      <div class="crit-card">
+        <div class="cnum">₪20,000</div>
+        <div class="clbl" data-i18n="crit_c2">תקציב פרסום בחודש ומעלה</div>
+      </div>
+    </div>
+    <p class="crit-note reveal" data-i18n="crit_note">מספיק לעמוד באחד מהם.</p>
+  </section>
+
 </div>
 
 <!-- CLUTCH INVITE -->
@@ -1234,6 +1266,12 @@
     clb_h:`Your bestsellers, inside your Meta catalog ads.`,
     clb_p:`Clutch spots what's actually selling in your store and surfaces it in your catalog ads with a real reason to buy now — bestseller, last sizes, category rank. No new discount.`,
     clb_btn:`Go to Clutch`,
+    t_crit:`Who I'm a fit for`,
+    crit_sub:`I work with brands already doing real volume — where optimization pays back fast.`,
+    crit_c1:`in monthly sales or more`,
+    crit_c2:`in monthly ad spend or more`,
+    crit_or:`and / or`,
+    crit_note:`Meeting one of them is enough.`,
     footerName:`Doron (Dori) Shaibe — <span class="en">eCommerce Consulting</span>`
   };
   const HE = {};
