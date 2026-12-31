@@ -1006,35 +1006,64 @@
 
   <!-- CRITERIA -->
   <style>
-    #crit .crit-sub{color:var(--soft);max-width:54ch;margin:-6px 0 26px;font-size:1.05rem;line-height:1.5;}
-    #crit .crit-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:stretch;max-width:780px;}
-    #crit .crit-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:30px 26px;}
-    #crit .cnum{font-family:var(--mono);font-weight:700;font-size:clamp(1.9rem,5vw,2.7rem);color:var(--accent);line-height:1;letter-spacing:-.02em;direction:ltr;text-align:right;}
-    html[lang="en"] #crit .cnum{text-align:left;}
-    #crit .clbl{margin-top:12px;color:var(--text);font-size:1.05rem;font-weight:600;line-height:1.35;}
-    #crit .crit-or{align-self:center;display:inline-flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:700;font-size:.8rem;letter-spacing:.06em;color:#fff;background:var(--accent);border-radius:999px;padding:0 18px;height:46px;white-space:nowrap;}
-    #crit .crit-note{margin-top:18px;color:var(--soft);font-size:.95rem;}
-    @media(max-width:680px){#crit .crit-grid{grid-template-columns:1fr;}#crit .crit-or{height:42px;margin:0 auto;}}
+    #crit .crit-sub{color:var(--soft);max-width:56ch;margin:-6px 0 30px;font-size:1.08rem;line-height:1.55;}
+    #crit .crit-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:18px;align-items:stretch;max-width:820px;}
+    #crit .crit-card{position:relative;overflow:hidden;border-radius:22px;padding:32px 30px;
+      background:linear-gradient(165deg,var(--accent-soft),var(--surface) 72%);
+      border:1px solid var(--line);box-shadow:0 10px 30px -18px rgba(197,60,29,.40);
+      transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s,border-color .35s;}
+    #crit .crit-card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--accent),var(--accent-deep));}
+    #crit .crit-card:hover{transform:translateY(-4px);box-shadow:0 22px 46px -20px rgba(197,60,29,.55);border-color:var(--accent);}
+    #crit .cicon{width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:12px;background:rgba(238,75,39,.12);color:var(--accent);margin-bottom:16px;}
+    #crit .cicon svg{width:22px;height:22px;}
+    #crit .cnum{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;}
+    #crit .cnum .amt{font-family:var(--mono);font-weight:700;font-size:clamp(2.1rem,5.5vw,3rem);color:var(--accent);line-height:1;letter-spacing:-.03em;direction:ltr;unicode-bidi:isolate;}
+    #crit .cnum .plus{font-family:var(--mono);font-weight:700;font-size:1.02rem;color:var(--accent-deep);}
+    #crit .clbl{margin-top:10px;color:var(--text);font-size:1.08rem;font-weight:600;line-height:1.35;}
+    #crit .crit-or{position:relative;align-self:center;display:inline-flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:700;font-size:.82rem;letter-spacing:.06em;color:#fff;background:var(--accent);border-radius:999px;padding:0 20px;height:50px;white-space:nowrap;box-shadow:0 10px 26px -8px rgba(238,75,39,.6);}
+    #crit .crit-or::after{content:"";position:absolute;inset:-4px;border-radius:999px;border:1.5px solid var(--accent);animation:critpulse 2.4s ease-out infinite;}
+    @keyframes critpulse{0%{transform:scale(1);opacity:.5}70%{transform:scale(1.4);opacity:0}100%{opacity:0}}
+    #crit .crit-note{margin-top:22px;color:var(--soft);font-size:.98rem;display:inline-flex;align-items:center;gap:8px;}
+    #crit .crit-note::before{content:"✓";color:var(--accent);font-weight:700;}
+    @media(max-width:680px){#crit .crit-grid{grid-template-columns:1fr;}#crit .crit-or{height:44px;margin:2px auto;}#crit .crit-card::before{height:3px;}}
+    @media (prefers-reduced-motion:reduce){#crit .crit-or::after{animation:none;}}
   </style>
   <section id="crit">
     <div class="sec-head reveal">
       <span class="sec-num" id="criteria">07</span>
-      <h2 class="sec-title" data-i18n="t_crit">למי אני מתאימה</h2>
+      <h2 class="sec-title" data-i18n="t_crit">מתי נכון לעבוד יחד?</h2>
     </div>
-    <p class="crit-sub reveal" data-i18n="crit_sub">אני עובדת עם מותגים שכבר רצים בווליום אמיתי — שם אופטימיזציה מחזירה את עצמה מהר.</p>
+    <p class="crit-sub reveal" data-i18n="crit_sub">אני עובדת עם מותגים שכבר נמצאים בהיקף פעילות משמעותי, ורוצים לקחת את הביצועים שלהם צעד קדימה. זה המקום שבו אופטימיזציה נכונה של הפעילות הקיימת יכולה לייצר צמיחה עסקית אמיתית.</p>
     <div class="crit-grid reveal">
       <div class="crit-card">
-        <div class="cnum">₪200,000</div>
-        <div class="clbl" data-i18n="crit_c1">מכירות בחודש ומעלה</div>
+        <div class="cicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 7-7"/><path d="M14 7h6v6"/></svg></div>
+        <div class="cnum"><span class="amt" data-count="200000">₪200,000</span><span class="plus" data-i18n="crit_more">ומעלה</span></div>
+        <div class="clbl" data-i18n="crit_c1">מכירות חודשיות</div>
       </div>
       <div class="crit-or" data-i18n="crit_or">ו/או</div>
       <div class="crit-card">
-        <div class="cnum">₪20,000</div>
-        <div class="clbl" data-i18n="crit_c2">תקציב פרסום בחודש ומעלה</div>
+        <div class="cicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h3l8 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M18 8a4 4 0 0 1 0 8"/></svg></div>
+        <div class="cnum"><span class="amt" data-count="20000">₪20,000</span><span class="plus" data-i18n="crit_more">ומעלה</span></div>
+        <div class="clbl" data-i18n="crit_c2">תקציב פרסום חודשי</div>
       </div>
     </div>
-    <p class="crit-note reveal" data-i18n="crit_note">מספיק לעמוד באחד מהם.</p>
+    <p class="crit-note reveal" data-i18n="crit_note">מספיק לעמוד באחד מהתנאים.</p>
   </section>
+  <script>
+  (function(){
+    var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+    function fmt(n){return '₪'+Math.round(n).toLocaleString('en-US');}
+    function run(el){var t=+el.dataset.count; if(!t)return;
+      if(rm){el.textContent=fmt(t);return;}
+      var dur=1200,st=null;
+      function step(ts){if(!st)st=ts;var p=Math.min((ts-st)/dur,1);var e=1-Math.pow(1-p,3);
+        el.textContent=fmt(t*e); if(p<1)requestAnimationFrame(step);}
+      requestAnimationFrame(step);}
+    if(!('IntersectionObserver' in window)){document.querySelectorAll('#crit .amt[data-count]').forEach(run);return;}
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){run(e.target);io.unobserve(e.target);}});},{threshold:.4});
+    document.querySelectorAll('#crit .amt[data-count]').forEach(function(el){io.observe(el);});
+  })();
+  </script>
 
 </div>
 
@@ -1266,10 +1295,11 @@
     clb_h:`Your bestsellers, inside your Meta catalog ads.`,
     clb_p:`Clutch spots what's actually selling in your store and surfaces it in your catalog ads with a real reason to buy now — bestseller, last sizes, category rank. No new discount.`,
     clb_btn:`Go to Clutch`,
-    t_crit:`Who I'm a fit for`,
-    crit_sub:`I work with brands already doing real volume — where optimization pays back fast.`,
-    crit_c1:`in monthly sales or more`,
-    crit_c2:`in monthly ad spend or more`,
+    t_crit:`When we're a good fit`,
+    crit_sub:`I work with brands that are already at a meaningful scale and want to take their performance a step further — where optimizing what's already running creates real business growth.`,
+    crit_more:`or more`,
+    crit_c1:`monthly sales`,
+    crit_c2:`monthly ad budget`,
     crit_or:`and / or`,
     crit_note:`Meeting one of them is enough.`,
     footerName:`Doron (Dori) Shaibe — <span class="en">eCommerce Consulting</span>`
